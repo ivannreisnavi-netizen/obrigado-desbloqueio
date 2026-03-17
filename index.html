@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Desbloqueio Emocional — Acesso Liberado</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+:root{--black:#0A0A0A;--dark:#111111;--card:#1A1A1A;--gold:#C9A96E;--gold-light:#E8C98A;--gold-dark:#A07840;--offwhite:#F5F0EA;--muted:#9A9080}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--black);color:var(--offwhite);font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,169,110,0.3)}50%{box-shadow:0 0 0 12px rgba(201,169,110,0)}}
+@keyframes shine{from{left:-100%}to{left:200%}}
+ 
+/* ── WRAPPER ── */
+.page{max-width:540px;margin:0 auto;padding:48px 20px 60px;text-align:center}
+ 
+/* ── TOPO ── */
+.icon-wrap{width:72px;height:72px;border-radius:50%;border:1px solid rgba(201,169,110,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;background:rgba(201,169,110,0.06);animation:fadeUp 0.6s ease both}
+.icon-wrap span{font-size:28px}
+.badge{display:inline-block;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,0.3);padding:6px 16px;border-radius:100px;margin-bottom:20px;animation:fadeUp 0.6s 0.1s ease both;opacity:0}
+.title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,7vw,38px);font-weight:700;line-height:1.2;color:var(--offwhite);margin-bottom:14px;animation:fadeUp 0.6s 0.2s ease both;opacity:0}
+.title em{font-style:italic;color:var(--gold)}
+.subtitle{font-size:15px;color:rgba(245,240,234,0.7);line-height:1.7;margin-bottom:36px;animation:fadeUp 0.6s 0.3s ease both;opacity:0}
+ 
+/* ── DIVISOR ── */
+.divider{width:60px;height:1px;background:rgba(201,169,110,0.25);margin:0 auto 32px}
+ 
+/* ── CARD ACESSO ── */
+.access-card{background:var(--card);border:1px solid rgba(201,169,110,0.2);border-radius:16px;padding:28px 24px 24px;margin-bottom:16px;animation:fadeUp 0.6s 0.4s ease both;opacity:0}
+.access-label{font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:0.7;margin-bottom:12px}
+.access-label span{margin-right:6px}
+.access-code{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,8vw,44px);font-weight:700;letter-spacing:6px;color:var(--gold);margin-bottom:10px}
+.access-hint{font-family:Arial,sans-serif;font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:20px}
+.access-hint strong{color:rgba(245,240,234,0.7)}
+.btn-access{display:block;width:100%;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 50%,var(--gold) 100%);color:#1A1000;font-family:Arial,sans-serif;font-size:16px;font-weight:700;padding:18px 24px;border-radius:10px;text-decoration:none;position:relative;overflow:hidden;animation:pulse 2.5s ease infinite;transition:transform 0.2s}
+.btn-access:hover{transform:translateY(-2px)}
+.btn-access::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:rgba(255,255,255,0.15);transform:skewX(-20deg);animation:shine 3s ease infinite}
+.btn-access small{display:block;font-size:12px;font-weight:400;opacity:0.8;margin-top:3px}
+ 
+/* ── DICA ── */
+.tip-box{background:rgba(201,169,110,0.06);border:1px solid rgba(201,169,110,0.15);border-radius:10px;padding:12px 16px;margin-bottom:28px;font-family:Arial,sans-serif;font-size:12px;color:var(--muted);line-height:1.6;text-align:left;animation:fadeUp 0.6s 0.5s ease both;opacity:0}
+.tip-box strong{color:var(--gold)}
+ 
+/* ── PDF NOTICE ── */
+.pdf-notice{background:rgba(201,169,110,0.06);border:1px solid rgba(201,169,110,0.15);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:32px;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,240,234,0.8);line-height:1.6;text-align:left;animation:fadeUp 0.6s 0.55s ease both;opacity:0}
+.pdf-notice strong{color:var(--gold)}
+ 
+/* ── SEÇÃO FEATURES ── */
+.section-label{font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;animation:fadeUp 0.6s 0.6s ease both;opacity:0}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:32px;animation:fadeUp 0.6s 0.65s ease both;opacity:0}
+.feat{background:var(--card);border:1px solid rgba(201,169,110,0.12);border-radius:12px;padding:16px 14px;text-align:left}
+.feat-icon{font-size:18px;margin-bottom:8px;display:block}
+.feat-title{font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:var(--offwhite);line-height:1.3;margin-bottom:3px}
+.feat-sub{font-family:Arial,sans-serif;font-size:11px;color:var(--muted);line-height:1.4}
+ 
+/* ── WHATSAPP ── */
+.btn-wa{display:inline-flex;align-items:center;gap:10px;background:#1A3A1A;border:1px solid rgba(74,183,74,0.3);color:#4DB64D;font-family:Arial,sans-serif;font-size:14px;font-weight:700;padding:14px 28px;border-radius:100px;text-decoration:none;margin-bottom:36px;transition:background 0.2s;animation:fadeUp 0.6s 0.7s ease both;opacity:0}
+.btn-wa:hover{background:#1E4A1E}
+.btn-wa svg{flex-shrink:0}
+ 
+/* ── RODAPÉ ── */
+.footer{animation:fadeUp 0.6s 0.75s ease both;opacity:0}
+.footer-brand{font-family:'Playfair Display',Georgia,serif;font-size:16px;color:var(--gold);margin-bottom:4px}
+.footer-sub{font-family:Arial,sans-serif;font-size:12px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="page">
+ 
+  <!-- TOPO -->
+  <div class="icon-wrap"><span>✦</span></div>
+  <div class="badge">Compra Confirmada</div>
+  <h1 class="title">Seu Desbloqueio está<br><em>chegando.</em></h1>
+  <p class="subtitle">O PDF chega no seu email em instantes. Enquanto isso, seu acesso ao Código da Reconquista já está liberado abaixo.</p>
+  <div class="divider"></div>
+ 
+  <!-- CARD ACESSO CDR -->
+  <div class="access-card">
+    <p class="access-label"><span>🔑</span> Seu código de acesso</p>
+    <div class="access-code">DEMO2025</div>
+    <p class="access-hint">Use esse código na tela de login do app.<br><strong>Guarde — você vai precisar sempre que acessar.</strong></p>
+    <a href="https://codigodareconquist.lovable.app" class="btn-access">
+      🔒 Acessar o Código da Reconquista
+      <small>Toque aqui para abrir o app</small>
+    </a>
+  </div>
+ 
+  <!-- DICA -->
+  <div class="tip-box">
+    💡 <strong>Dica:</strong> salve esse link nos favoritos do seu celular para acessar sempre que precisar. Seu acesso é <strong>vitalício.</strong>
+  </div>
+ 
+  <!-- PDF NOTICE -->
+  <div class="pdf-notice">
+    📧 <strong>Seu PDF Desbloqueio Emocional</strong> foi enviado para o email cadastrado. Verifique também a caixa de spam se não encontrar em alguns minutos.
+  </div>
+ 
+  <!-- FEATURES -->
+  <p class="section-label">O que você recebeu</p>
+  <div class="features">
+    <div class="feat">
+      <span class="feat-icon">📘</span>
+      <div class="feat-title">PDF Desbloqueio Emocional</div>
+      <div class="feat-sub">No seu email agora</div>
+    </div>
+    <div class="feat">
+      <span class="feat-icon">📱</span>
+      <div class="feat-title">App Código da Reconquista</div>
+      <div class="feat-sub">Acesso imediato</div>
+    </div>
+    <div class="feat">
+      <span class="feat-icon">🧠</span>
+      <div class="feat-title">3 Padrões Emocionais</div>
+      <div class="feat-sub">Mapeados para o seu perfil</div>
+    </div>
+    <div class="feat">
+      <span class="feat-icon">📅</span>
+      <div class="feat-title">Plano de 21 Dias</div>
+      <div class="feat-sub">Ações diárias personalizadas</div>
+    </div>
+  </div>
+ 
+  <!-- WHATSAPP -->
+  <a href="https://wa.me/5511986562392" class="btn-wa">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Falar no WhatsApp
+  </a>
+ 
+  <!-- RODAPÉ -->
+  <div class="footer">
+    <div class="footer-brand">Código da Reconquista</div>
+    <div class="footer-sub">Desbloqueio Emocional — Acesso Vitalício<br>Qualquer dúvida estamos aqui para te ajudar.</div>
+  </div>
+ 
+</div>
+</body>
+</html>
